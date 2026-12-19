@@ -22,10 +22,10 @@ jobs:
           REMOTE_HOST: ${{ secrets.VPS_HOST || '72.61.143.19' }}
           REMOTE_USER: ${{ secrets.VPS_USER || 'root' }}
           REMOTE_PORT: ${{ secrets.VPS_PORT || '22' }}
-          TARGET: ${{ secrets.VPS_TARGET_DIR || '/home/staialmannan/lms.lpialhidayah.or.id/' }}
+          TARGET: ${{ secrets.VPS_TARGET_DIR || '/home/staialmannan/moodledata_kelas_it/' }}
           EXCLUDE: "/.git/, /.github/, /config.php, /.htaccess"
           SCRIPT_AFTER: |
-            TARGET_DIR="${{ secrets.VPS_TARGET_DIR || '/home/staialmannan/lms.lpialhidayah.or.id/' }}"
+            TARGET_DIR="${{ secrets.VPS_TARGET_DIR || '/home/staialmannan/moodledata_kelas_it/' }}"
             chown -R staialmannan:staialmannan "$TARGET_DIR"
             chown staialmannan:nobody "$TARGET_DIR"
             chmod 750 "$TARGET_DIR"
