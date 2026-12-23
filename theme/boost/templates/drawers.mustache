@@ -158,6 +158,80 @@
                                 </div>
                             </div>
                         {{/overflow}}
+                        {{#isguestfrontpage}}
+                        <section class="siakad-hero-landing">
+                            <div class="siakad-hero-card">
+                                <div class="siakad-hero-content">
+                                    <span class="siakad-hero-pill">LPI AL-HIDAYAH &bull; PROGRAM KELAS IT</span>
+                                    <h1 class="siakad-hero-title">Teknologi untuk Belajar, Berkarya, dan Menginspirasi.</h1>
+                                    <p class="siakad-hero-desc">
+                                        Portal pembelajaran daring resmi untuk siswa dan guru Kelas IT jenjang <strong>SMPT</strong> dan <strong>MA Al-Hidayah</strong>. Akses modul materi, tugas praktik, dan evaluasi ujian dalam satu platform.
+                                    </p>
+                                    <div class="siakad-hero-actions">
+                                        <a href="{{loginurl}}" class="btn btn-primary btn-lg siakad-hero-btn-primary">
+                                            Masuk ke LMS &rarr;
+                                        </a>
+                                        <a href="#jenjang-kelas-it" class="btn btn-outline-primary btn-lg siakad-hero-btn-secondary">
+                                            Lihat Program Jenjang
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="siakad-hero-visual">
+                                    <div class="siakad-hero-image-wrap">
+                                        <img src="{{{ config.wwwroot }}}/theme/boost/pix/login-bg.png" alt="LMS Sekolah Kelas IT" class="siakad-hero-img">
+                                        <div class="siakad-hero-float-badge">
+                                            <img src="{{{ config.wwwroot }}}/theme/boost/pix/logolpi.png" alt="Logo LPI Al-Hidayah" width="36" height="36">
+                                            <div>
+                                                <strong>LMS Kelas IT</strong>
+                                                <span>SMPT &amp; MA Al-Hidayah</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="jenjang-kelas-it" class="siakad-jenjang-grid">
+                                <div class="siakad-jenjang-card">
+                                    <div class="siakad-jenjang-badge smpt">Jenjang SMPT</div>
+                                    <h3>SMPT Al-Hidayah (Kelas VII – IX)</h3>
+                                    <p>Fondasi literasi digital, produktivitas perkantoran, berpikir komputasional, desain grafis, dan pembuatan web dasar.</p>
+                                    <ul class="siakad-jenjang-list">
+                                        <li><strong>Kelas VII:</strong> Dasar Komputer &amp; Produktivitas Digital</li>
+                                        <li><strong>Kelas VIII:</strong> Logika Pemrograman &amp; Web Dasar</li>
+                                        <li><strong>Kelas IX:</strong> Desain Grafis &amp; Multimedia Sekolah</li>
+                                    </ul>
+                                </div>
+                                <div class="siakad-jenjang-card">
+                                    <div class="siakad-jenjang-badge ma">Jenjang MA</div>
+                                    <h3>MA Al-Hidayah (Kelas X – XII)</h3>
+                                    <p>Pengembangan web modern, perancangan basis data relasional, jaringan komputer, server Linux, dan keamanan siber.</p>
+                                    <ul class="siakad-jenjang-list">
+                                        <li><strong>Kelas X:</strong> Algoritma &amp; Pemrograman Web Modern</li>
+                                        <li><strong>Kelas XI:</strong> Basis Data &amp; Pengembangan Aplikasi Web</li>
+                                        <li><strong>Kelas XII:</strong> Jaringan Komputer, Server &amp; Keamanan Siber</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="siakad-feature-grid">
+                                <div class="siakad-feature-item">
+                                    <div class="siakad-feature-icon">&#128218;</div>
+                                    <h4>Materi Terstruktur</h4>
+                                    <p>Modul pembelajaran tersusun rapi per bab dan jenjang kelas.</p>
+                                </div>
+                                <div class="siakad-feature-item">
+                                    <div class="siakad-feature-icon">&#128187;</div>
+                                    <h4>Tugas Praktik Terpadu</h4>
+                                    <p>Pengumpulan proyek dan penilaian langsung oleh guru pengampu.</p>
+                                </div>
+                                <div class="siakad-feature-item">
+                                    <div class="siakad-feature-icon">&#128737;&#65039;</div>
+                                    <h4>Kuis &amp; Ujian Terawasi</h4>
+                                    <p>Dilengkapi mode layar penuh dan pencatatan aktivitas ujian.</p>
+                                </div>
+                            </div>
+                        </section>
+                        {{/isguestfrontpage}}
                         {{{ output.main_content }}}
                         {{{ output.activity_navigation }}}
                         {{{ output.course_content_footer }}}

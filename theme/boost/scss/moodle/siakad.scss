@@ -5,45 +5,46 @@
 
 :root,
 [data-theme="light"] {
-    --siakad-sidebar-bg: #1a2332;
-    --siakad-sidebar-hover: rgba(255, 255, 255, 0.06);
-    --siakad-sidebar-active: rgba(26, 187, 156, 0.14);
-    --siakad-sidebar-text: #7b8fa3;
-    --siakad-sidebar-text-hover: #c5d0dc;
+    --siakad-sidebar-bg: #0f3b22;
+    --siakad-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --siakad-sidebar-active: rgba(243, 146, 0, 0.2);
+    --siakad-sidebar-text: #b7cdbd;
+    --siakad-sidebar-text-hover: #e4efe7;
     --siakad-sidebar-text-active: #ffffff;
-    --siakad-sidebar-border: rgba(255, 255, 255, 0.08);
+    --siakad-sidebar-border: rgba(255, 255, 255, 0.1);
 
-    --siakad-primary: #1abb9c;
-    --siakad-primary-dk: #169f85;
-    --siakad-primary-lt: rgba(26, 187, 156, 0.1);
+    --siakad-primary: #146c38;
+    --siakad-primary-dk: #0d4f28;
+    --siakad-primary-lt: rgba(20, 108, 56, 0.11);
+    --siakad-accent: #f39200;
 
-    --siakad-body-bg: #f4f6f9;
-    --siakad-surface: #ffffff;
-    --siakad-surface-secondary: #f8fafc;
-    --siakad-text: #1e2633;
-    --siakad-text-secondary: #626d7d;
-    --siakad-text-muted: #7e8896;
-    --siakad-border: #e6e7eb;
-    --siakad-border-light: #eff0f3;
+    --siakad-body-bg: #f5f7f2;
+    --siakad-surface: rgba(255, 255, 255, 0.94);
+    --siakad-surface-secondary: #f6f9f4;
+    --siakad-text: #18271e;
+    --siakad-text-secondary: #4c5e53;
+    --siakad-text-muted: #6c7c72;
+    --siakad-border: #dce5dd;
+    --siakad-border-light: #e9efe9;
     --siakad-input-bg: #ffffff;
-    --siakad-topbar-bg: rgba(255, 255, 255, 0.88);
-    --siakad-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-    --siakad-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --siakad-topbar-bg: rgba(255, 255, 255, 0.9);
+    --siakad-shadow-sm: 0 2px 6px rgba(15, 59, 34, 0.06);
+    --siakad-shadow-md: 0 6px 18px rgba(15, 59, 34, 0.09);
 }
 
 [data-theme="dark"] {
-    --siakad-body-bg: #0f1623;
-    --siakad-surface: #1a2332;
-    --siakad-surface-secondary: #141d2b;
-    --siakad-text: #e6ebf2;
-    --siakad-text-secondary: #b3bccb;
-    --siakad-text-muted: #8a93a3;
-    --siakad-border: rgba(255, 255, 255, 0.1);
+    --siakad-body-bg: #0b1710;
+    --siakad-surface: rgba(18, 34, 25, 0.92);
+    --siakad-surface-secondary: #112319;
+    --siakad-text: #e6efe9;
+    --siakad-text-secondary: #b4c7ba;
+    --siakad-text-muted: #849a8c;
+    --siakad-border: rgba(255, 255, 255, 0.11);
     --siakad-border-light: rgba(255, 255, 255, 0.06);
-    --siakad-input-bg: #141d2b;
-    --siakad-topbar-bg: rgba(20, 29, 43, 0.88);
-    --siakad-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --siakad-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --siakad-input-bg: #112319;
+    --siakad-topbar-bg: rgba(14, 28, 20, 0.9);
+    --siakad-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+    --siakad-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
 }
 
 // Base Typography & Body
@@ -54,13 +55,32 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-#page,
-#page.drawers,
-#page.drawers .main-inner,
-#region-main {
-    background-color: var(--siakad-body-bg);
+body:not(.pagelayout-login) {
+    #page,
+    #page.drawers {
+        min-height: 100vh;
+        background-color: var(--siakad-body-bg) !important;
+        background-image: linear-gradient(135deg, rgba(248, 250, 245, 0.9) 0%, rgba(242, 247, 240, 0.85) 100%), url([[pix:theme|login-bg]]) !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
+    }
+
+    &[data-theme="dark"] #page,
+    &[data-theme="dark"] #page.drawers {
+        background-image: linear-gradient(135deg, rgba(10, 22, 15, 0.93) 0%, rgba(14, 30, 20, 0.9) 100%), url([[pix:theme|login-bg]]) !important;
+    }
 }
 
+html[data-theme="dark"] body:not(.pagelayout-login) {
+    #page,
+    #page.drawers {
+        background-image: linear-gradient(135deg, rgba(10, 22, 15, 0.93) 0%, rgba(14, 30, 20, 0.9) 100%), url([[pix:theme|login-bg]]) !important;
+    }
+}
+
+#page.drawers .main-inner,
 #region-main {
     background-color: transparent !important;
     border: none !important;
@@ -88,7 +108,7 @@ a {
         background-color: var(--siakad-primary-dk) !important;
         border-color: var(--siakad-primary-dk) !important;
         color: #fff !important;
-        box-shadow: 0 4px 12px rgba(26, 187, 156, 0.25);
+        box-shadow: 0 4px 12px rgba(20, 108, 56, 0.28);
     }
 }
 
@@ -112,8 +132,9 @@ nav.navbar.fixed-top {
     background-color: var(--siakad-topbar-bg) !important;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--siakad-border) !important;
-    box-shadow: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-image: linear-gradient(90deg, #146c38 0%, #f39200 100%) 1 !important;
+    box-shadow: var(--siakad-shadow-sm) !important;
     padding: 0 1rem;
 
     .navbar-brand {
@@ -142,10 +163,10 @@ nav.navbar.fixed-top {
             .siakad-brand-badge {
                 font-size: 10px;
                 font-weight: 700;
-                padding: 2px 6px;
+                padding: 2px 7px;
                 border-radius: 4px;
-                background: var(--siakad-primary-lt);
-                color: var(--siakad-primary);
+                background: linear-gradient(135deg, #146c38 0%, #f39200 100%);
+                color: #ffffff;
                 text-transform: uppercase;
                 letter-spacing: 0.4px;
             }
@@ -728,6 +749,35 @@ nav.navbar.fixed-top {
         }
     }
 
+    .siakad-password-wrap {
+        position: relative;
+
+        input.form-control {
+            padding-right: 44px;
+        }
+    }
+
+    .siakad-password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 0;
+        padding: 4px;
+        color: var(--siakad-text-muted);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transition: color 0.15s ease;
+
+        &:hover {
+            color: var(--siakad-primary);
+        }
+    }
+
     .siakad-auth-theme-btn {
         position: absolute;
         top: 14px;
@@ -931,5 +981,229 @@ nav.navbar.fixed-top {
             font-size: 12.5px;
             font-weight: 600;
         }
+    }
+}
+
+// =============================================================================
+// GUEST FRONTPAGE LANDING (LMS Sekolah - Kelas IT)
+// =============================================================================
+body.pagelayout-frontpage.notloggedin {
+    #page-header {
+        display: none;
+    }
+}
+
+.siakad-hero-landing {
+    max-width: 1140px;
+    margin: 12px auto 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.siakad-hero-card {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+    background: var(--siakad-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--siakad-border);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: var(--siakad-shadow-md);
+
+    @media (max-width: 991px) {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+}
+
+.siakad-hero-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--siakad-primary);
+    background: var(--siakad-primary-lt);
+    border: 1px solid rgba(20, 108, 56, 0.22);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.siakad-hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.22;
+    color: var(--siakad-text);
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+
+    @media (max-width: 576px) {
+        font-size: 1.55rem;
+    }
+}
+
+.siakad-hero-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--siakad-text-secondary);
+    margin-bottom: 22px;
+}
+
+.siakad-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.siakad-hero-image-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--siakad-border);
+    box-shadow: 0 12px 28px rgba(15, 59, 34, 0.16);
+}
+
+.siakad-hero-img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+}
+
+.siakad-hero-float-badge {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #18271e;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+
+    img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
+    strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    span {
+        font-size: 12px;
+        color: #4c5e53;
+    }
+}
+
+.siakad-jenjang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.siakad-jenjang-card {
+    background: var(--siakad-surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--siakad-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--siakad-shadow-sm);
+
+    h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--siakad-text);
+        margin-bottom: 8px;
+    }
+
+    p {
+        font-size: 14px;
+        color: var(--siakad-text-secondary);
+        margin-bottom: 14px;
+    }
+}
+
+.siakad-jenjang-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &.smpt {
+        background: rgba(20, 108, 56, 0.12);
+        color: #146c38;
+    }
+
+    &.ma {
+        background: rgba(243, 146, 0, 0.16);
+        color: #c27200;
+    }
+}
+
+.siakad-jenjang-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--siakad-text-secondary);
+
+    li + li {
+        margin-top: 6px;
+    }
+}
+
+.siakad-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.siakad-feature-item {
+    background: var(--siakad-surface);
+    border: 1px solid var(--siakad-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--siakad-shadow-sm);
+
+    .siakad-feature-icon {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+
+    h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--siakad-text);
+        margin-bottom: 4px;
+    }
+
+    p {
+        font-size: 13px;
+        color: var(--siakad-text-secondary);
+        margin: 0;
     }
 }
