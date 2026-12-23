@@ -679,8 +679,12 @@ nav.navbar.fixed-top {
 // =============================================================================
 .pagelayout-login {
     #page {
-        background: var(--siakad-body-bg) !important;
-        background-image: none !important;
+        background-color: #eef3ef !important;
+        background-image: linear-gradient(105deg, rgba(10, 35, 24, 0.08) 0%, rgba(10, 35, 24, 0.22) 100%), url([[pix:theme|login-bg]]) !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -701,6 +705,11 @@ nav.navbar.fixed-top {
         display: flex;
         align-items: center;
         justify-content: center;
+
+        @media (min-width: 992px) {
+            justify-content: flex-end;
+            padding-right: 7%;
+        }
     }
 
     .login-container {
@@ -709,10 +718,14 @@ nav.navbar.fixed-top {
         max-width: 420px;
         background-color: var(--siakad-surface);
         border: 1px solid var(--siakad-border);
-        border-radius: 14px;
+        border-radius: 16px;
         padding: 32px 28px;
-        box-shadow: var(--siakad-shadow-md);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.24);
         margin: 0 auto;
+
+        @media (min-width: 992px) {
+            margin: 0;
+        }
     }
 
     .siakad-auth-theme-btn {

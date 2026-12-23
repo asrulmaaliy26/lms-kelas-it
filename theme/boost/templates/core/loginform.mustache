@@ -27,10 +27,10 @@
 
     <div class="siakad-auth-brand">
         {{#logourl}}
-            <img id="logoimage" src="{{logourl}}" alt="{{sitename}}"/>
+            <img id="logoimage" src="{{logourl}}" alt="{{sitename}}" width="64" height="64" style="width: 64px; height: 64px; object-fit: contain;"/>
         {{/logourl}}
         {{^logourl}}
-            <img src="{{{ config.wwwroot }}}/theme/boost/pix/logolpi.png" alt="{{sitename}}"/>
+            <img src="{{{ config.wwwroot }}}/theme/boost/pix/logolpi.png" alt="{{sitename}}" width="64" height="64" style="width: 64px; height: 64px; object-fit: contain;"/>
         {{/logourl}}
         <div class="brand-name">{{sitename}}</div>
         <h1 class="login-heading sr-only">{{#str}} loginto, core, {{sitename}} {{/str}}</h1>
